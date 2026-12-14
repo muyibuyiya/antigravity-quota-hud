@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quota HUD</title>
+  <script src="/preload.js"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app" class="hud">
+    <header class="hud-header">
+      <div class="hud-title-row">
+        <span id="statusDot" class="status-dot is-loading"></span>
+        <h1 class="hud-title">Quota HUD</h1>
+        <span id="tierBadge" class="badge badge-tier hidden"></span>
+      </div>
+      <div class="hud-actions">
+        <button id="overlayBtn" class="chip-btn" type="button" aria-pressed="false" data-i18n="overlayBtn" data-i18n-title="overlayTitle">悬浮窗</button>
+        <button id="settingsBtn" class="icon-btn" type="button" aria-expanded="false" data-i18n-title="settingsTitle">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+        <button id="refreshBtn" class="icon-btn" type="button" data-i18n-title="refreshTitle">
+          <svg class="icon-svg icon-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="hud-meta-row">
+      <span id="accountEmail" class="meta-email" data-i18n="readingAccount">正在读取账号...</span>
+      <span id="updatedAt" class="meta-updated">--</span>
+    </div>
+
+    <div class="hud-toolbar">
+      <label class="toolbar-item" data-i18n-title="refreshIntervalTitle">
+        <span class="toolbar-label" data-i18n="refreshLabel">刷新</span>
+        <select id="intervalSelect" class="toolbar-select">
+          <option value="15000">15s</option>
+          <option value="30000" selected>30s</option>
+          <option value="60000">60s</option>
+          <option value="0" data-i18n="pauseOption">暂停</option>
+        </select>
+      </label>
+      <button id="compactBtn" class="chip-btn" type="button" aria-pressed="false" data-i18n="compactBtn" data-i18n-title="compactTitle">紧凑</button>
+      <button id="tabTitleBtn" class="chip-btn is-active" type="button" aria-pressed="true" data-i18n="tabSyncBtn" data-i18n-title="tabSyncTitle">标签同步</button>
+    </div>
+
+    <!-- Collapsible Settings Panel -->
+    <section id="settingsPanel" class="settings-panel hidden">
+      <div class="settings-row">
+        <span class="settings-label" data-i18n="languageLabel">界面语言</span>
+        <select id="langSelect" class="toolbar-select settings-select">
+          <option value="auto" data-i18n="langAuto">自动</option>
+          <option value="zh-CN">简体中文</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+
+      <div class="settings-row">
+        <span class="settings-label" data-i18n="thresholdsLabel">预警阈值（黄 / 红）</span>
+        <div class="threshold-inputs">
+          <input id="warnInput" class="num-input" type="number" min="10" max="90" step="5" value="50" />
+          <span class="sep">/</span>
+          <input id="dangerInput" class="num-input" type="number" min="5" max="85" step="5" value="20" />
+          <span class="unit">%</span>
+        </div>
+      </div>
+
+      <div class="settings-row">
+        <span class="settings-label" data-i18n="notificationsLabel">桌面通知</span>
+        <div class="check-group">
+          <label class="check-item"><input id="notifyLowCheck" type="checkbox" checked /> <span data-i18n="notifyLow">低额度预警</span></label>
+          <label class="check-item"><input id="notifyResetCheck" type="checkbox" checked /> <span data-i18n="notifyReset">重置提醒</span></label>
+        </div>
+      </div>
+
+      <div class="settings-row">
+        <span class="settings-label" data-i18n="visibleGroupsLabel">显示模型组</span>
+        <div id="groupVisibilityList" class="check-group"></div>
+      </div>
+
+      <div class="settings-row">
+        <span class="settings-label" data-i18n="footerNoteLabel">底部说明</span>
+        <label class="check-item"><input id="showNoteCheck" type="checkbox" /> <span data-i18n="showFooterNote">显示额度说明文字</span></label>
+      </div>
+    </section>
+
+    <div id="errorBanner" class="error-banner hidden" role="alert">
+      <span id="errorText"></span>
+      <button id="retryBtn" class="retry-btn" type="button" data-i18n="retryBtn">重试</button>
+    </div>
+
+    <!-- Quota Groups -->
+    <main id="groupsContainer" class="groups" aria-live="polite">
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </main>
+
+    <!-- Token & Cache Telemetry Card -->
+    <section id="tokenCard" class="group-card token-card">
+      <div class="token-header">
+        <h2 class="group-name" data-i18n="tokenCardTitle">Token 与缓存统计</h2>
+        <span id="convTurnsBadge" class="badge badge-muted">0</span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-box">
+          <span class="stat-label" data-i18n="convLabel">当前会话</span>
+          <span id="convTotalVal" class="stat-val">--</span>
+          <span id="convSubVal" class="stat-sub">--</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label" data-i18n="cacheRateLabel">缓存命中率</span>
+          <span id="cacheRateVal" class="stat-val">--</span>
+          <div class="mini-track"><div id="cacheRateBar" class="mini-fill"></div></div>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label" data-i18n="contextLabel">当前上下文</span>
+          <span id="contextVal" class="stat-val">--</span>
+          <span id="speedVal" class="stat-sub" data-i18n-title="speedTooltip">--</span>
+        </div>
+      </div>
+
+      <div id="latestTurnRow" class="latest-row hidden">
+        <span class="latest-tag" data-i18n="latestTurnTag">最近一轮</span>
+        <span id="latestTurnText" class="latest-text">--</span>
+      </div>
+
+      <div class="today-row">
+        <span class="today-label" data-i18n="todayLabel">今日汇总</span>
+        <span id="todaySummaryText" class="today-val">--</span>
+      </div>
+    </section>
+
+    <footer id="hudFooter" class="hud-footer hidden">
+      <p id="quotaNote" class="quota-note"></p>
+    </footer>
+  </div>
+
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

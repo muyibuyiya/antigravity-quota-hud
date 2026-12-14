@@ -1,0 +1,14 @@
+{
+  "name": "quota-hud",
+  "displayName": "Quota HUD",
+  "description": "Real-time Antigravity 2.0 quota & token HUD (Aux Pane + optional Windows floating overlay) with burn-rate ETA, sparklines, cache hit rate, notifications, and zh-CN/en i18n.",
+  "version": "0.3.0",
+  "homepage": "https://github.com/muyibuyiya/antigravity-quota-hud",
+  "repository": "https://github.com/muyibuyiya/antigravity-quota-hud",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open the Quota HUD side panel to inspect my current model limits",
+    "Check how much 5-hour and weekly quota I have left",
+    "Help me customize the refresh interval or warning thresholds in Quota HUD"
+  ]
+}

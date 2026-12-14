@@ -1,0 +1,33 @@
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Dependencies & build
+node_modules/
+venv/
+.venv/
+dist/
+build/
+coverage/
+
+# Local databases & logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.tmp
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
