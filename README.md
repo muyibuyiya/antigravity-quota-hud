@@ -32,8 +32,9 @@ English | [简体中文](./README.zh-CN.md)
     - **Current Session**: total tokens, output tokens, cache hit rate with bar, current context size, and turn count.
     - **Latest Turn**: model name, output tokens, cache hit rate, and end-to-end estimated speed (`~tok/s`).
     - **Today Summary**: total tokens, output tokens, average cache hit rate, and active chats across all sessions today.
-- **Windows Floating Mini HUD (Optional)**
-  - Toggle a sleek, rounded, semi-transparent, always-on-top WPF overlay pinned to the bottom-right corner of your screen with one click. Draggable, auto-closes cleanly with the sidecar.
+- **Windows Floating Mini HUD & Collapsible Dual-Ring Orb (Optional)**
+  - Toggle a sleek, rounded, semi-transparent, always-on-top WPF overlay anchored to the bottom-right corner of your screen with one click.
+  - Freely switch between the **Expanded Card** and the **Collapsible Dual-Ring Mini Orb** (outer ring = 5h limit, inner ring = weekly limit, center = 5h percentage; hover over the orb to smoothly expand details, move away to collapse, or click/pin to lock open). Draggable anywhere, auto-closes cleanly with the sidecar.
 - **Native Desktop Notifications & Custom Settings**
   - Configurable yellow/red warning thresholds, per-group visibility toggles, polling interval (`15s` / `30s` / `60s` / `Paused`), compact mode, low-quota alerts (with cooldown), and quota-reset alerts.
 - **Built-in i18n (`Auto` / `简体中文` / `English`)**
